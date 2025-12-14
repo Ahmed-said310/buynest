@@ -1,0 +1,292 @@
+/* ---------------------------------------------------------------------- */
+/* 1. Dejinta Midabada iyo Qaabka Aasaasiga ah (Color Palette and Base Reset) */
+/* ---------------------------------------------------------------------- */
+:root {
+    /* Midabada Buluuga ah ee la Nashqadeeyay */
+    --color-dark-navy-main: #0B0E1F;    /* 1. Aadka u Madow (Header/Footer BG, Text Dark) */
+    --color-primary-bg: #162032;        /* 2. Buluug Madow (Primary Background) */
+    --color-light-sky: #B7D7FB;         /* 3. Buluug Fudud (Primary Text & Accents) */
+    --color-medium-blue: #3C6CB4;       /* 4. Buluug Dhexdhexaad ah (Headings) */
+    --color-electric-cta: #00BFFF;      /* 5. Buluug Dhalaalaya (CTA Button) */
+    
+    /* Typography */
+    --font-sans: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    
+    /* Sizing & Spacing */
+    --container-max-width: 1200px;
+    --border-radius-soft: 8px;
+    
+    /* Shadows & Effects */
+    --shadow-soft: 0 4px 12px rgba(0,0,0,0.35);
+    --shadow-elevated: 0 8px 16px rgba(0,191,255,0.12);
+}
+
+/* Reset guud */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-sans);
+    background-color: var(--color-primary-bg);
+    color: var(--color-light-sky);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/* ---------------------------------------------------------------------- */
+/* 2. Qaabka Banner-ka iyo Navigation-ka (Navigator.jsx) */
+/* ---------------------------------------------------------------------- */
+.home {
+    background-color: var(--color-dark-navy-main);
+    padding: 20px 40px;
+    box-shadow: var(--shadow-soft);
+    border-bottom-left-radius: var(--border-radius-soft);
+    border-bottom-right-radius: var(--border-radius-soft);
+    position: sticky; /* Ku dhejinta korka shaashadda */
+    top: 0;
+    z-index: 100;
+}
+
+.banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: var(--container-max-width);
+    margin: 0 auto;
+    padding: 0 10px;
+}
+
+.banner h1 {
+    font-size: 2.25rem;
+    color: var(--color-electric-cta);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer; /* Xasuusin in la riixi karo */
+}
+
+.banner h3 {
+    color: var(--color-light-sky);
+    font-weight: 300;
+}
+
+/* ---------------------------------------------------------------------- */
+/* 3. Products Grid (Home.jsx, Shop.jsx) */
+/* ---------------------------------------------------------------------- */
+.products {
+    max-width: var(--container-max-width);
+    margin: 40px auto;
+    padding: 0 20px;
+    display: grid;
+    /* Grid-ka Desktop-ka: Afar column */
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 30px;
+    align-items: stretch; /* Si ay cards-ka u noqdaan dherer isku mid ah */
+}
+
+.products > h1 {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: var(--color-medium-blue);
+    font-size: 2.75rem;
+    margin: 0 0 20px 0;
+    border-bottom: 2px solid var(--color-medium-blue);
+    padding-bottom: 10px;
+}
+
+/* ---------------------------------------------------------------------- */
+/* 4. Single product component (products.jsx) */
+/* ---------------------------------------------------------------------- */
+.components {
+    background-color: transparent;
+    border: 1px solid rgba(60,108,180,0.12);
+    padding: 20px;
+    border-radius: var(--border-radius-soft);
+    box-shadow: 0 6px 16px rgba(3,12,28,0.45);
+    transition: transform 0.28s ease, box-shadow 0.28s ease;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    min-height: 340px;
+}
+
+.components:hover,
+.components:focus-within {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-elevated);
+}
+
+.components img {
+    width: 100%;
+    max-width: 260px;
+    height: auto;
+    border-radius: calc(var(--border-radius-soft) - 2px);
+    object-fit: cover;
+    border: 3px solid rgba(183,215,251,0.35);
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.00));
+}
+
+.components h3 {
+    color: var(--color-medium-blue);
+    margin: 6px 0;
+    font-size: 1.25rem;
+}
+
+.components h5 {
+    color: var(--color-light-sky);
+    font-weight: 400;
+    margin: 0;
+    min-height: 40px;
+}
+
+/* ---------------------------------------------------------------------- */
+/* 5. Qaabka Badhannada (Buttons - CTA) */
+/* ---------------------------------------------------------------------- */
+button,
+.btn {
+    display: block; /* Muhiim! Wuxuu u ogolaanayaa margin: auto inuu toosiyo */
+    width: fit-content; /* Badhanku wuxuu qaadanayaa kaliya inta uu qoraalku yahay */
+    margin: 16px auto 0 auto; /* Toosinta Bartamaha */
+    
+    padding: 12px 30px;
+    border: none;
+    border-radius: var(--border-radius-soft);
+    background-color: var(--color-electric-cta);
+    color: var(--color-dark-navy-main);
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    box-shadow: 0 6px 10px rgba(0,191,255,0.18);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+button:hover,
+.btn:hover {
+    background-color: #00E5FF;
+    transform: scale(1.03);
+}
+
+button:active,
+.btn:active {
+    transform: scale(0.98);
+}
+
+/* ---------------------------------------------------------------------- */
+/* 6. Product Detail Layout (Cart.jsx - HAGAJINTA KHALADKA LAYOUT-KA) */
+/* ---------------------------------------------------------------------- */
+/* Waxaan u isticmaalaynaa div ka duwan si aan u xirno Navigator oo aan Card-ka u toosino */
+.product-detail-layout {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 70vh; /* Hubi inuu fadhiyo dhexaad shaashadda */
+    padding: 40px 20px;
+}
+
+/* Qaabka cusub ee ku duubaya Product Card-ka iyo Badhanka */
+.detail-card-content {
+    max-width: 560px; 
+    width: 100%;
+    display: flex;
+    flex-direction: column; 
+    align-items: center; /* Tani waxay toosinaysaa badhanka hoostiisa */
+    gap: 15px;
+}
+
+/* Styles-ka Product Card-ka oo lagu duubay detail-card-content */
+.detail-card-content .components {
+     border: 2px solid var(--color-electric-cta); 
+     background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));
+     width: 100%;
+     padding: 30px;
+}
+
+/* Hubi in badhanka 'Send email' uu toosan yahay Card-ka hoostiisa */
+.detail-card-content button {
+    margin: 15px 0 0 0; /* Ka saar margin: auto si uu align-items: center u toosiyo */
+    width: fit-content;
+}
+
+/* ---------------------------------------------------------------------- */
+/* 7. Responsive adjustments */
+/* Tablet (max-width: 900px) */
+@media (max-width: 900px) {
+    .products {
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 22px;
+    }
+
+    .home {
+        padding: 18px;
+    }
+
+    .banner h1 {
+        font-size: 1.9rem;
+    }
+}
+
+/* Mobile (max-width: 600px) */
+@media (max-width: 600px) {
+    .products {
+        grid-template-columns: 1fr;
+        padding: 0 15px;
+        margin: 20px auto;
+        gap: 18px;
+    }
+
+    .banner {
+        flex-direction: column;
+        text-align: center;
+        gap: 8px;
+    }
+
+    .banner h1 {
+        font-size: 1.6rem;
+    }
+
+    /* List-view style for components (HAGAASINTA SAWIRRADA) */
+    .components {
+        flex-direction: row;
+        align-items: center;
+        text-align: left;
+        padding: 14px;
+        gap: 14px;
+        min-height: 120px; /* Hubi inuu height jiro */
+    }
+
+    .components img {
+        width: 80px; /* Wax yar ka yaree */
+        height: 80px;
+        max-width: 80px;
+        flex-shrink: 0;
+        margin: 0;
+        border-radius: 8px;
+    }
+    
+    /* Qoraalka oo la toosiyay */
+    .components h3,
+    .components h5 {
+        text-align: left;
+        margin: 0;
+    }
+
+    button,
+    .btn {
+        width: 90%; /* Ku toosi mobile-ka oo dhan */
+        margin: 12px auto 0 auto;
+    }
+    
+    /* Hagaajinta Badhanka Detail Card-ka Mobile-ka */
+    .detail-card-content button {
+        margin: 15px 0 0 0; 
+        width: 90%; /* Sidoo kale 90% ha ka noqdo mobile-ka */
+    }
+}
